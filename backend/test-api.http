@@ -1,0 +1,92 @@
+### Teste da API de Usuários
+### Use este arquivo no VS Code com a extensão REST Client
+
+### 1. Health Check
+GET http://localhost:3000/health
+
+### 2. Informações da API
+GET http://localhost:3000/
+
+### 3. Cadastro de Usuário
+POST http://localhost:3000/api/usuarios/cadastro
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "cpf": "123.456.789-00",
+  "email": "joao@email.com",
+  "senha": "senha123",
+  "telefone": "(11) 99999-9999",
+  "endereco": "Rua das Flores, 123",
+  "pronome": "ele/dele",
+  "data_nascimento": "1990-01-01"
+}
+
+### 4. Login
+POST http://localhost:3000/api/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "joao@email.com",
+  "senha": "senha123"
+}
+
+### 5. Obter Perfil (substitua TOKEN pelo token retornado no login)
+GET http://localhost:3000/api/usuarios/perfil
+Authorization: Bearer TOKEN
+
+### 6. Listar Usuários
+GET http://localhost:3000/api/usuarios?page=1&limit=10
+Authorization: Bearer TOKEN
+
+### 7. Buscar Usuário por ID (substitua ID pelo ID do usuário)
+GET http://localhost:3000/api/usuarios/ID
+Authorization: Bearer TOKEN
+
+### 8. Atualizar Perfil
+PUT http://localhost:3000/api/usuarios/perfil
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "nome": "João Silva Santos",
+  "telefone": "(11) 88888-8888"
+}
+
+### 9. Alterar Senha do Perfil
+PUT http://localhost:3000/api/usuarios/perfil/senha
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "senha_atual": "senha123",
+  "nova_senha": "novaSenha456"
+}
+
+### 10. Atualizar Usuário por ID
+PUT http://localhost:3000/api/usuarios/ID
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "nome": "João Silva Santos",
+  "endereco": "Rua das Flores, 456"
+}
+
+### 11. Alterar Senha por ID
+PUT http://localhost:3000/api/usuarios/ID/senha
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "senha_atual": "novaSenha456",
+  "nova_senha": "outraSenha789"
+}
+
+### 12. Desativar Usuário (Soft Delete)
+DELETE http://localhost:3000/api/usuarios/ID
+Authorization: Bearer TOKEN
+
+### 13. Remover Usuário Permanentemente (use com cuidado!)
+DELETE http://localhost:3000/api/usuarios/ID/permanent
+Authorization: Bearer TOKEN
